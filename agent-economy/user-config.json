@@ -1,0 +1,14 @@
+{
+  "wallet": {
+    "address": "0xUSER_DEMO_WALLET",
+    "initialBalanceUSDC": 0.05
+  },
+  "limits": {
+    "maxCostPerRun": 0.02,
+    "minQualityScore": 4.0
+  },
+  "preferences": {
+    "preferQuality": false,
+    "logLevel": "verbose"
+  }
+}

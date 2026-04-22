@@ -1,0 +1,203 @@
+{"ts":"2026-04-22T12:56:26.752Z","type":"info","agent":"Planner","message":"Parsed intent: \"Full crypto sentiment analysis pipeline\"","reasoning":"Matched 1 keyword(s) → pipeline: [DataAgent → AnalysisAgent → ReportAgent] | budget: $0.01 USDC"}
+{"ts":"2026-04-22T12:56:26.753Z","type":"info","agent":"Main","message":"Effective budget for this run: $0.0100 USDC","reasoning":"user input: $0.01, config max: $0.02"}
+{"ts":"2026-04-22T12:56:26.754Z","type":"decision","agent":"DecisionEngine","message":"Selected \"CoinFree\" for [market_data] — score 16.67","cost":0.0003,"reasoning":"score = quality(5) / price(0.0003) = 16.67; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:56:26.754Z","type":"decision","agent":"DecisionEngine","message":"Selected \"QuickSent\" for [sentiment] — score 9.00","cost":0.0005,"reasoning":"score = quality(4.5) / price(0.0005) = 9.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:56:26.770Z","type":"decision","agent":"DecisionEngine","message":"Selected \"TxBasic\" for [onchain] — score 12.00","cost":0.0004,"reasoning":"score = quality(4.8) / price(0.0004) = 12.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:56:26.770Z","type":"decision","agent":"DecisionEngine","message":"Selected \"SummaryBot\" for [report] — score 7.50","cost":0.0008,"reasoning":"score = quality(6) / price(0.0008) = 7.50; 2 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:56:26.771Z","type":"info","agent":"Orchestrator","message":"Pipeline: DataAgent → AnalysisAgent → ReportAgent | Categories: [market_data, sentiment, onchain, report]","reasoning":"User task: \"analyze crypto sentiment with budget 0.01\""}
+{"ts":"2026-04-22T12:56:26.772Z","type":"info","agent":"DataAgent","message":"Starting — will fetch: [market_data, onchain]"}
+{"ts":"2026-04-22T12:56:26.772Z","type":"decision","agent":"DataAgent","message":"Selecting API for [market_data] — remaining budget: $0.0100 USDC"}
+{"ts":"2026-04-22T12:56:26.772Z","type":"decision","agent":"DecisionEngine","message":"Selected \"CoinFree\" for [market_data] — score 16.67","cost":0.0003,"reasoning":"score = quality(5) / price(0.0003) = 16.67; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:56:26.773Z","type":"payment","agent":"DataAgent","message":"Paid $0.0003 USDC for \"CoinFree\"","cost":0.0003,"balance":0.0197,"reasoning":"TX: tx_1776862586772_r5aw"}
+{"ts":"2026-04-22T12:56:26.773Z","type":"execution","agent":"Executor","message":"Calling \"CoinFree\" (OpenMarket) — simulating 80ms latency","reasoning":"endpoint: market-budget | input keys: none"}
+{"ts":"2026-04-22T12:56:26.858Z","type":"execution","agent":"Executor","message":"\"CoinFree\" responded successfully","reasoning":"returned 2 data fields"}
+{"ts":"2026-04-22T12:56:26.858Z","type":"decision","agent":"DataAgent","message":"Selecting API for [onchain] — remaining budget: $0.0097 USDC"}
+{"ts":"2026-04-22T12:56:26.859Z","type":"decision","agent":"DecisionEngine","message":"Selected \"TxBasic\" for [onchain] — score 12.00","cost":0.0004,"reasoning":"score = quality(4.8) / price(0.0004) = 12.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:56:26.860Z","type":"payment","agent":"DataAgent","message":"Paid $0.0004 USDC for \"TxBasic\"","cost":0.0004,"balance":0.019299999999999998,"reasoning":"TX: tx_1776862586860_552h"}
+{"ts":"2026-04-22T12:56:26.861Z","type":"execution","agent":"Executor","message":"Calling \"TxBasic\" (OpenChain) — simulating 120ms latency","reasoning":"endpoint: onchain-budget | input keys: none"}
+{"ts":"2026-04-22T12:56:26.982Z","type":"execution","agent":"Executor","message":"\"TxBasic\" responded successfully","reasoning":"returned 2 data fields"}
+{"ts":"2026-04-22T12:56:26.984Z","type":"info","agent":"DataAgent","message":"Completed. Fetched 2 categories."}
+{"ts":"2026-04-22T12:56:26.987Z","type":"info","agent":"AnalysisAgent","message":"Starting — will analyze: [sentiment]"}
+{"ts":"2026-04-22T12:56:26.987Z","type":"decision","agent":"AnalysisAgent","message":"Selecting API for [sentiment] — remaining budget: $0.0093 USDC"}
+{"ts":"2026-04-22T12:56:26.988Z","type":"decision","agent":"DecisionEngine","message":"Selected \"QuickSent\" for [sentiment] — score 9.00","cost":0.0005,"reasoning":"score = quality(4.5) / price(0.0005) = 9.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:56:26.989Z","type":"payment","agent":"AnalysisAgent","message":"Paid $0.0005 USDC for \"QuickSent\"","cost":0.0005,"balance":0.018799999999999997,"reasoning":"TX: tx_1776862586989_gtt9"}
+{"ts":"2026-04-22T12:56:26.990Z","type":"execution","agent":"Executor","message":"Calling \"QuickSent\" (FreeTier Analytics) — simulating 100ms latency","reasoning":"endpoint: sentiment-budget | input keys: marketData"}
+{"ts":"2026-04-22T12:56:27.092Z","type":"execution","agent":"Executor","message":"\"QuickSent\" responded successfully","reasoning":"returned 3 data fields"}
+{"ts":"2026-04-22T12:56:27.095Z","type":"info","agent":"AnalysisAgent","message":"Completed. Analyzed 1 categories."}
+{"ts":"2026-04-22T12:56:27.098Z","type":"info","agent":"ReportAgent","message":"Starting — synthesizing collected data into report"}
+{"ts":"2026-04-22T12:56:27.099Z","type":"decision","agent":"ReportAgent","message":"Selecting API for [report] — remaining budget: $0.0088 USDC"}
+{"ts":"2026-04-22T12:56:27.100Z","type":"decision","agent":"DecisionEngine","message":"Selected \"SummaryBot\" for [report] — score 7.50","cost":0.0008,"reasoning":"score = quality(6) / price(0.0008) = 7.50; 2 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:56:27.101Z","type":"payment","agent":"ReportAgent","message":"Paid $0.0008 USDC for \"SummaryBot\"","cost":0.0008,"balance":0.018,"reasoning":"TX: tx_1776862587101_29k0"}
+{"ts":"2026-04-22T12:56:27.102Z","type":"execution","agent":"Executor","message":"Calling \"SummaryBot\" (LiteAI) — simulating 200ms latency","reasoning":"endpoint: report-budget | input keys: collectedData"}
+{"ts":"2026-04-22T12:56:27.309Z","type":"execution","agent":"Executor","message":"\"SummaryBot\" responded successfully","reasoning":"returned 4 data fields"}
+{"ts":"2026-04-22T12:56:27.312Z","type":"info","agent":"ReportAgent","message":"Completed report generation."}
+{"ts":"2026-04-22T12:56:27.322Z","type":"summary","agent":"Orchestrator","message":"Run complete — spent $0.0020 / $0.01 USDC","reasoning":"4 API calls, 20.0% budget utilization"}
+{"ts":"2026-04-22T12:58:10.409Z","type":"info","agent":"Planner","message":"Parsed intent: \"Full crypto sentiment analysis pipeline\"","reasoning":"Matched 1 keyword(s) → pipeline: [DataAgent → AnalysisAgent → ReportAgent] | budget: $0.02 USDC"}
+{"ts":"2026-04-22T12:58:10.412Z","type":"info","agent":"Main","message":"Effective budget for this run: $0.0200 USDC","reasoning":"user input: $0.02, config max: $0.02"}
+{"ts":"2026-04-22T12:58:10.413Z","type":"decision","agent":"DecisionEngine","message":"Selected \"CoinFree\" for [market_data] — score 16.67","cost":0.0003,"reasoning":"score = quality(5) / price(0.0003) = 16.67; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:58:10.414Z","type":"decision","agent":"DecisionEngine","message":"Selected \"QuickSent\" for [sentiment] — score 9.00","cost":0.0005,"reasoning":"score = quality(4.5) / price(0.0005) = 9.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:58:10.415Z","type":"decision","agent":"DecisionEngine","message":"Selected \"TxBasic\" for [onchain] — score 12.00","cost":0.0004,"reasoning":"score = quality(4.8) / price(0.0004) = 12.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:58:10.415Z","type":"decision","agent":"DecisionEngine","message":"Selected \"SummaryBot\" for [report] — score 7.50","cost":0.0008,"reasoning":"score = quality(6) / price(0.0008) = 7.50; 2 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:58:10.417Z","type":"info","agent":"Orchestrator","message":"Pipeline: DataAgent → AnalysisAgent → ReportAgent | Categories: [market_data, sentiment, onchain, report]","reasoning":"User task: \"analyze crypto sentiment with budget 0.02\""}
+{"ts":"2026-04-22T12:58:10.418Z","type":"info","agent":"DataAgent","message":"Starting — will fetch: [market_data, onchain]"}
+{"ts":"2026-04-22T12:58:10.418Z","type":"decision","agent":"DataAgent","message":"Selecting API for [market_data] — remaining budget: $0.0200 USDC"}
+{"ts":"2026-04-22T12:58:10.418Z","type":"decision","agent":"DecisionEngine","message":"Selected \"CoinFree\" for [market_data] — score 16.67","cost":0.0003,"reasoning":"score = quality(5) / price(0.0003) = 16.67; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:58:10.419Z","type":"payment","agent":"DataAgent","message":"Paid $0.0003 USDC for \"CoinFree\"","cost":0.0003,"balance":0.0397,"reasoning":"TX: tx_1776862690419_n9k0"}
+{"ts":"2026-04-22T12:58:10.419Z","type":"execution","agent":"Executor","message":"Calling \"CoinFree\" (OpenMarket) — simulating 80ms latency","reasoning":"endpoint: market-budget | input keys: none"}
+{"ts":"2026-04-22T12:58:10.505Z","type":"execution","agent":"Executor","message":"\"CoinFree\" responded successfully","reasoning":"returned 2 data fields"}
+{"ts":"2026-04-22T12:58:10.507Z","type":"decision","agent":"DataAgent","message":"Selecting API for [onchain] — remaining budget: $0.0197 USDC"}
+{"ts":"2026-04-22T12:58:10.509Z","type":"decision","agent":"DecisionEngine","message":"Selected \"TxBasic\" for [onchain] — score 12.00","cost":0.0004,"reasoning":"score = quality(4.8) / price(0.0004) = 12.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:58:10.510Z","type":"payment","agent":"DataAgent","message":"Paid $0.0004 USDC for \"TxBasic\"","cost":0.0004,"balance":0.0393,"reasoning":"TX: tx_1776862690510_275g"}
+{"ts":"2026-04-22T12:58:10.511Z","type":"execution","agent":"Executor","message":"Calling \"TxBasic\" (OpenChain) — simulating 120ms latency","reasoning":"endpoint: onchain-budget | input keys: none"}
+{"ts":"2026-04-22T12:58:10.644Z","type":"execution","agent":"Executor","message":"\"TxBasic\" responded successfully","reasoning":"returned 2 data fields"}
+{"ts":"2026-04-22T12:58:10.647Z","type":"info","agent":"DataAgent","message":"Completed. Fetched 2 categories."}
+{"ts":"2026-04-22T12:58:10.649Z","type":"info","agent":"AnalysisAgent","message":"Starting — will analyze: [sentiment]"}
+{"ts":"2026-04-22T12:58:10.650Z","type":"decision","agent":"AnalysisAgent","message":"Selecting API for [sentiment] — remaining budget: $0.0193 USDC"}
+{"ts":"2026-04-22T12:58:10.651Z","type":"decision","agent":"DecisionEngine","message":"Selected \"QuickSent\" for [sentiment] — score 9.00","cost":0.0005,"reasoning":"score = quality(4.5) / price(0.0005) = 9.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:58:10.651Z","type":"payment","agent":"AnalysisAgent","message":"Paid $0.0005 USDC for \"QuickSent\"","cost":0.0005,"balance":0.0388,"reasoning":"TX: tx_1776862690651_5n04"}
+{"ts":"2026-04-22T12:58:10.652Z","type":"execution","agent":"Executor","message":"Calling \"QuickSent\" (FreeTier Analytics) — simulating 100ms latency","reasoning":"endpoint: sentiment-budget | input keys: marketData"}
+{"ts":"2026-04-22T12:58:10.767Z","type":"execution","agent":"Executor","message":"\"QuickSent\" responded successfully","reasoning":"returned 3 data fields"}
+{"ts":"2026-04-22T12:58:10.770Z","type":"info","agent":"AnalysisAgent","message":"Completed. Analyzed 1 categories."}
+{"ts":"2026-04-22T12:58:10.774Z","type":"info","agent":"ReportAgent","message":"Starting — synthesizing collected data into report"}
+{"ts":"2026-04-22T12:58:10.775Z","type":"decision","agent":"ReportAgent","message":"Selecting API for [report] — remaining budget: $0.0188 USDC"}
+{"ts":"2026-04-22T12:58:10.776Z","type":"decision","agent":"DecisionEngine","message":"Selected \"SummaryBot\" for [report] — score 7.50","cost":0.0008,"reasoning":"score = quality(6) / price(0.0008) = 7.50; 2 eligible, 0 rejected"}
+{"ts":"2026-04-22T12:58:10.779Z","type":"payment","agent":"ReportAgent","message":"Paid $0.0008 USDC for \"SummaryBot\"","cost":0.0008,"balance":0.038,"reasoning":"TX: tx_1776862690779_f9q2"}
+{"ts":"2026-04-22T12:58:10.781Z","type":"execution","agent":"Executor","message":"Calling \"SummaryBot\" (LiteAI) — simulating 200ms latency","reasoning":"endpoint: report-budget | input keys: collectedData"}
+{"ts":"2026-04-22T12:58:10.984Z","type":"execution","agent":"Executor","message":"\"SummaryBot\" responded successfully","reasoning":"returned 4 data fields"}
+{"ts":"2026-04-22T12:58:10.986Z","type":"info","agent":"ReportAgent","message":"Completed report generation."}
+{"ts":"2026-04-22T12:58:10.996Z","type":"summary","agent":"Orchestrator","message":"Run complete — spent $0.0020 / $0.02 USDC","reasoning":"4 API calls, 10.0% budget utilization"}
+{"ts":"2026-04-22T13:19:50.749Z","type":"info","agent":"Planner","message":"Parsed intent: \"Full crypto sentiment analysis pipeline\"","reasoning":"Matched 1 keyword(s) → pipeline: [DataAgent → AnalysisAgent → ReportAgent] | budget: $0.01 USDC"}
+{"ts":"2026-04-22T13:19:50.752Z","type":"info","agent":"Orchestrator","message":"Pipeline: DataAgent → AnalysisAgent → ReportAgent | Categories: [market_data, sentiment, onchain, report]","reasoning":"User task: \"analyze crypto sentiment with budget 0.01\""}
+{"ts":"2026-04-22T13:19:50.753Z","type":"info","agent":"DataAgent","message":"Starting — will fetch: [market_data, onchain]"}
+{"ts":"2026-04-22T13:19:50.754Z","type":"decision","agent":"DataAgent","message":"Selecting API for [market_data] — remaining budget: $0.0100 USDC"}
+{"ts":"2026-04-22T13:19:50.755Z","type":"decision","agent":"DecisionEngine","message":"Selected \"CoinFree\" for [market_data] — score 16.67","cost":0.0003,"reasoning":"score = quality(5) / price(0.0003) = 16.67; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:19:50.755Z","type":"payment","agent":"DataAgent","message":"Paid $0.0003 USDC for \"CoinFree\"","cost":0.0003,"balance":0.0497,"reasoning":"TX: tx_1776863990755_i0u5"}
+{"ts":"2026-04-22T13:19:50.756Z","type":"execution","agent":"Executor","message":"Calling \"CoinFree\" (OpenMarket) — simulating 80ms latency","reasoning":"endpoint: market-budget | input keys: none"}
+{"ts":"2026-04-22T13:19:50.843Z","type":"execution","agent":"Executor","message":"\"CoinFree\" responded successfully","reasoning":"returned 2 data fields"}
+{"ts":"2026-04-22T13:19:50.845Z","type":"decision","agent":"DataAgent","message":"Selecting API for [onchain] — remaining budget: $0.0097 USDC"}
+{"ts":"2026-04-22T13:19:50.846Z","type":"decision","agent":"DecisionEngine","message":"Selected \"TxBasic\" for [onchain] — score 12.00","cost":0.0004,"reasoning":"score = quality(4.8) / price(0.0004) = 12.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:19:50.847Z","type":"payment","agent":"DataAgent","message":"Paid $0.0004 USDC for \"TxBasic\"","cost":0.0004,"balance":0.049300000000000004,"reasoning":"TX: tx_1776863990847_bhw9"}
+{"ts":"2026-04-22T13:19:50.848Z","type":"execution","agent":"Executor","message":"Calling \"TxBasic\" (OpenChain) — simulating 120ms latency","reasoning":"endpoint: onchain-budget | input keys: none"}
+{"ts":"2026-04-22T13:19:50.983Z","type":"execution","agent":"Executor","message":"\"TxBasic\" responded successfully","reasoning":"returned 2 data fields"}
+{"ts":"2026-04-22T13:19:50.987Z","type":"info","agent":"DataAgent","message":"Completed. Fetched 2 categories."}
+{"ts":"2026-04-22T13:19:50.991Z","type":"info","agent":"AnalysisAgent","message":"Starting — will analyze: [sentiment]"}
+{"ts":"2026-04-22T13:19:50.992Z","type":"decision","agent":"AnalysisAgent","message":"Selecting API for [sentiment] — remaining budget: $0.0093 USDC"}
+{"ts":"2026-04-22T13:19:50.994Z","type":"decision","agent":"DecisionEngine","message":"Selected \"QuickSent\" for [sentiment] — score 9.00","cost":0.0005,"reasoning":"score = quality(4.5) / price(0.0005) = 9.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:19:50.996Z","type":"payment","agent":"AnalysisAgent","message":"Paid $0.0005 USDC for \"QuickSent\"","cost":0.0005,"balance":0.0488,"reasoning":"TX: tx_1776863990996_3xka"}
+{"ts":"2026-04-22T13:19:50.997Z","type":"execution","agent":"Executor","message":"Calling \"QuickSent\" (FreeTier Analytics) — simulating 100ms latency","reasoning":"endpoint: sentiment-budget | input keys: marketData"}
+{"ts":"2026-04-22T13:19:51.106Z","type":"execution","agent":"Executor","message":"\"QuickSent\" responded successfully","reasoning":"returned 3 data fields"}
+{"ts":"2026-04-22T13:19:51.111Z","type":"info","agent":"AnalysisAgent","message":"Completed. Analyzed 1 categories."}
+{"ts":"2026-04-22T13:19:51.118Z","type":"info","agent":"ReportAgent","message":"Starting — synthesizing collected data into report"}
+{"ts":"2026-04-22T13:19:51.120Z","type":"decision","agent":"ReportAgent","message":"Selecting API for [report] — remaining budget: $0.0088 USDC"}
+{"ts":"2026-04-22T13:19:51.123Z","type":"decision","agent":"DecisionEngine","message":"Selected \"SummaryBot\" for [report] — score 7.50","cost":0.0008,"reasoning":"score = quality(6) / price(0.0008) = 7.50; 2 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:19:51.124Z","type":"payment","agent":"ReportAgent","message":"Paid $0.0008 USDC for \"SummaryBot\"","cost":0.0008,"balance":0.048,"reasoning":"TX: tx_1776863991124_7xkl"}
+{"ts":"2026-04-22T13:19:51.126Z","type":"execution","agent":"Executor","message":"Calling \"SummaryBot\" (LiteAI) — simulating 200ms latency","reasoning":"endpoint: report-budget | input keys: collectedData"}
+{"ts":"2026-04-22T13:19:51.337Z","type":"execution","agent":"Executor","message":"\"SummaryBot\" responded successfully","reasoning":"returned 4 data fields"}
+{"ts":"2026-04-22T13:19:51.339Z","type":"info","agent":"ReportAgent","message":"Completed report generation."}
+{"ts":"2026-04-22T13:21:48.855Z","type":"info","agent":"Planner","message":"Parsed intent: \"Full crypto sentiment analysis pipeline\"","reasoning":"Matched 0 keyword(s) → pipeline: [DataAgent → AnalysisAgent → ReportAgent] | budget: using config default"}
+{"ts":"2026-04-22T13:21:48.856Z","type":"info","agent":"Orchestrator","message":"Pipeline: DataAgent → AnalysisAgent → ReportAgent | Categories: [market_data, sentiment, onchain, report]","reasoning":"User task: \"check\""}
+{"ts":"2026-04-22T13:21:48.857Z","type":"info","agent":"DataAgent","message":"Starting — will fetch: [market_data, onchain]"}
+{"ts":"2026-04-22T13:21:48.858Z","type":"decision","agent":"DataAgent","message":"Selecting API for [market_data] — remaining budget: $0.0200 USDC"}
+{"ts":"2026-04-22T13:21:48.858Z","type":"decision","agent":"DecisionEngine","message":"Selected \"CoinFree\" for [market_data] — score 16.67","cost":0.0003,"reasoning":"score = quality(5) / price(0.0003) = 16.67; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:21:48.859Z","type":"payment","agent":"DataAgent","message":"Paid $0.0003 USDC for \"CoinFree\"","cost":0.0003,"balance":0.0497,"reasoning":"TX: tx_1776864108859_ax3e"}
+{"ts":"2026-04-22T13:21:48.860Z","type":"execution","agent":"Executor","message":"Calling \"CoinFree\" (OpenMarket) — simulating 80ms latency","reasoning":"endpoint: market-budget | input keys: none"}
+{"ts":"2026-04-22T13:21:48.954Z","type":"execution","agent":"Executor","message":"\"CoinFree\" responded successfully","reasoning":"returned 2 data fields"}
+{"ts":"2026-04-22T13:21:48.956Z","type":"decision","agent":"DataAgent","message":"Selecting API for [onchain] — remaining budget: $0.0197 USDC"}
+{"ts":"2026-04-22T13:21:48.959Z","type":"decision","agent":"DecisionEngine","message":"Selected \"TxBasic\" for [onchain] — score 12.00","cost":0.0004,"reasoning":"score = quality(4.8) / price(0.0004) = 12.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:21:48.962Z","type":"payment","agent":"DataAgent","message":"Paid $0.0004 USDC for \"TxBasic\"","cost":0.0004,"balance":0.049300000000000004,"reasoning":"TX: tx_1776864108961_ci2a"}
+{"ts":"2026-04-22T13:21:48.963Z","type":"execution","agent":"Executor","message":"Calling \"TxBasic\" (OpenChain) — simulating 120ms latency","reasoning":"endpoint: onchain-budget | input keys: none"}
+{"ts":"2026-04-22T13:21:49.093Z","type":"execution","agent":"Executor","message":"\"TxBasic\" responded successfully","reasoning":"returned 2 data fields"}
+{"ts":"2026-04-22T13:21:49.095Z","type":"info","agent":"DataAgent","message":"Completed. Fetched 2 categories."}
+{"ts":"2026-04-22T13:21:49.099Z","type":"info","agent":"AnalysisAgent","message":"Starting — will analyze: [sentiment]"}
+{"ts":"2026-04-22T13:21:49.100Z","type":"decision","agent":"AnalysisAgent","message":"Selecting API for [sentiment] — remaining budget: $0.0193 USDC"}
+{"ts":"2026-04-22T13:21:49.102Z","type":"decision","agent":"DecisionEngine","message":"Selected \"QuickSent\" for [sentiment] — score 9.00","cost":0.0005,"reasoning":"score = quality(4.5) / price(0.0005) = 9.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:21:49.104Z","type":"payment","agent":"AnalysisAgent","message":"Paid $0.0005 USDC for \"QuickSent\"","cost":0.0005,"balance":0.0488,"reasoning":"TX: tx_1776864109104_kaud"}
+{"ts":"2026-04-22T13:21:49.105Z","type":"execution","agent":"Executor","message":"Calling \"QuickSent\" (FreeTier Analytics) — simulating 100ms latency","reasoning":"endpoint: sentiment-budget | input keys: marketData"}
+{"ts":"2026-04-22T13:21:49.216Z","type":"execution","agent":"Executor","message":"\"QuickSent\" responded successfully","reasoning":"returned 3 data fields"}
+{"ts":"2026-04-22T13:21:49.221Z","type":"info","agent":"AnalysisAgent","message":"Completed. Analyzed 1 categories."}
+{"ts":"2026-04-22T13:21:49.229Z","type":"info","agent":"ReportAgent","message":"Starting — synthesizing collected data into report"}
+{"ts":"2026-04-22T13:21:49.231Z","type":"decision","agent":"ReportAgent","message":"Selecting API for [report] — remaining budget: $0.0188 USDC"}
+{"ts":"2026-04-22T13:21:49.232Z","type":"decision","agent":"DecisionEngine","message":"Selected \"SummaryBot\" for [report] — score 7.50","cost":0.0008,"reasoning":"score = quality(6) / price(0.0008) = 7.50; 2 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:21:49.233Z","type":"payment","agent":"ReportAgent","message":"Paid $0.0008 USDC for \"SummaryBot\"","cost":0.0008,"balance":0.048,"reasoning":"TX: tx_1776864109233_pacj"}
+{"ts":"2026-04-22T13:21:49.234Z","type":"execution","agent":"Executor","message":"Calling \"SummaryBot\" (LiteAI) — simulating 200ms latency","reasoning":"endpoint: report-budget | input keys: collectedData"}
+{"ts":"2026-04-22T13:21:49.448Z","type":"execution","agent":"Executor","message":"\"SummaryBot\" responded successfully","reasoning":"returned 4 data fields"}
+{"ts":"2026-04-22T13:21:49.451Z","type":"info","agent":"ReportAgent","message":"Completed report generation."}
+{"ts":"2026-04-22T13:22:11.874Z","type":"info","agent":"Planner","message":"Parsed intent: \"General analysis report\"","reasoning":"Matched 1 keyword(s) → pipeline: [DataAgent → AnalysisAgent → ReportAgent] | budget: using config default"}
+{"ts":"2026-04-22T13:22:11.876Z","type":"info","agent":"Orchestrator","message":"Pipeline: DataAgent → AnalysisAgent → ReportAgent | Categories: [sentiment, market_data, report]","reasoning":"User task: \"analyze btc\""}
+{"ts":"2026-04-22T13:22:11.877Z","type":"info","agent":"DataAgent","message":"Starting — will fetch: [market_data]"}
+{"ts":"2026-04-22T13:22:11.878Z","type":"decision","agent":"DataAgent","message":"Selecting API for [market_data] — remaining budget: $0.0200 USDC"}
+{"ts":"2026-04-22T13:22:11.879Z","type":"decision","agent":"DecisionEngine","message":"Selected \"CoinFree\" for [market_data] — score 16.67","cost":0.0003,"reasoning":"score = quality(5) / price(0.0003) = 16.67; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:22:11.880Z","type":"payment","agent":"DataAgent","message":"Paid $0.0003 USDC for \"CoinFree\"","cost":0.0003,"balance":0.0497,"reasoning":"TX: tx_1776864131880_kg24"}
+{"ts":"2026-04-22T13:22:11.881Z","type":"execution","agent":"Executor","message":"Calling \"CoinFree\" (OpenMarket) — simulating 80ms latency","reasoning":"endpoint: market-budget | input keys: none"}
+{"ts":"2026-04-22T13:22:11.975Z","type":"execution","agent":"Executor","message":"\"CoinFree\" responded successfully","reasoning":"returned 2 data fields"}
+{"ts":"2026-04-22T13:22:11.976Z","type":"info","agent":"DataAgent","message":"Completed. Fetched 1 categories."}
+{"ts":"2026-04-22T13:22:11.978Z","type":"info","agent":"AnalysisAgent","message":"Starting — will analyze: [sentiment]"}
+{"ts":"2026-04-22T13:22:11.979Z","type":"decision","agent":"AnalysisAgent","message":"Selecting API for [sentiment] — remaining budget: $0.0197 USDC"}
+{"ts":"2026-04-22T13:22:11.980Z","type":"decision","agent":"DecisionEngine","message":"Selected \"QuickSent\" for [sentiment] — score 9.00","cost":0.0005,"reasoning":"score = quality(4.5) / price(0.0005) = 9.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:22:11.981Z","type":"payment","agent":"AnalysisAgent","message":"Paid $0.0005 USDC for \"QuickSent\"","cost":0.0005,"balance":0.0492,"reasoning":"TX: tx_1776864131981_pgu7"}
+{"ts":"2026-04-22T13:22:11.982Z","type":"execution","agent":"Executor","message":"Calling \"QuickSent\" (FreeTier Analytics) — simulating 100ms latency","reasoning":"endpoint: sentiment-budget | input keys: marketData"}
+{"ts":"2026-04-22T13:22:12.096Z","type":"execution","agent":"Executor","message":"\"QuickSent\" responded successfully","reasoning":"returned 3 data fields"}
+{"ts":"2026-04-22T13:22:12.097Z","type":"info","agent":"AnalysisAgent","message":"Completed. Analyzed 1 categories."}
+{"ts":"2026-04-22T13:22:12.100Z","type":"info","agent":"ReportAgent","message":"Starting — synthesizing collected data into report"}
+{"ts":"2026-04-22T13:22:12.102Z","type":"decision","agent":"ReportAgent","message":"Selecting API for [report] — remaining budget: $0.0192 USDC"}
+{"ts":"2026-04-22T13:22:12.104Z","type":"decision","agent":"DecisionEngine","message":"Selected \"SummaryBot\" for [report] — score 7.50","cost":0.0008,"reasoning":"score = quality(6) / price(0.0008) = 7.50; 2 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:22:12.106Z","type":"payment","agent":"ReportAgent","message":"Paid $0.0008 USDC for \"SummaryBot\"","cost":0.0008,"balance":0.0484,"reasoning":"TX: tx_1776864132106_hw77"}
+{"ts":"2026-04-22T13:22:12.108Z","type":"execution","agent":"Executor","message":"Calling \"SummaryBot\" (LiteAI) — simulating 200ms latency","reasoning":"endpoint: report-budget | input keys: collectedData"}
+{"ts":"2026-04-22T13:22:12.310Z","type":"execution","agent":"Executor","message":"\"SummaryBot\" responded successfully","reasoning":"returned 4 data fields"}
+{"ts":"2026-04-22T13:22:12.313Z","type":"info","agent":"ReportAgent","message":"Completed report generation."}
+{"ts":"2026-04-22T13:24:03.604Z","type":"info","agent":"Planner","message":"Parsed intent: \"Full crypto sentiment analysis pipeline\"","reasoning":"Matched 0 keyword(s) → pipeline: [DataAgent → AnalysisAgent → ReportAgent] | budget: using config default"}
+{"ts":"2026-04-22T13:24:03.605Z","type":"info","agent":"Orchestrator","message":"Pipeline: DataAgent → AnalysisAgent → ReportAgent | Categories: [market_data, sentiment, onchain, report]","reasoning":"User task: \"check btc\""}
+{"ts":"2026-04-22T13:24:03.606Z","type":"info","agent":"DataAgent","message":"Starting — will fetch: [market_data, onchain]"}
+{"ts":"2026-04-22T13:24:03.607Z","type":"decision","agent":"DataAgent","message":"Selecting API for [market_data] — remaining budget: $0.0200 USDC"}
+{"ts":"2026-04-22T13:24:03.608Z","type":"decision","agent":"DecisionEngine","message":"Selected \"CoinFree\" for [market_data] — score 16.67","cost":0.0003,"reasoning":"score = quality(5) / price(0.0003) = 16.67; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:24:03.609Z","type":"payment","agent":"DataAgent","message":"Paid $0.0003 USDC for \"CoinFree\"","cost":0.0003,"balance":0.0497,"reasoning":"TX: tx_1776864243609_kv3k"}
+{"ts":"2026-04-22T13:24:03.609Z","type":"execution","agent":"Executor","message":"Calling \"CoinFree\" (OpenMarket) — simulating 80ms latency","reasoning":"endpoint: market-budget | input keys: none"}
+{"ts":"2026-04-22T13:24:03.700Z","type":"execution","agent":"Executor","message":"\"CoinFree\" responded successfully","reasoning":"returned 2 data fields"}
+{"ts":"2026-04-22T13:24:03.702Z","type":"decision","agent":"DataAgent","message":"Selecting API for [onchain] — remaining budget: $0.0197 USDC"}
+{"ts":"2026-04-22T13:24:03.704Z","type":"decision","agent":"DecisionEngine","message":"Selected \"TxBasic\" for [onchain] — score 12.00","cost":0.0004,"reasoning":"score = quality(4.8) / price(0.0004) = 12.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:24:03.706Z","type":"payment","agent":"DataAgent","message":"Paid $0.0004 USDC for \"TxBasic\"","cost":0.0004,"balance":0.049300000000000004,"reasoning":"TX: tx_1776864243706_cgaz"}
+{"ts":"2026-04-22T13:24:03.707Z","type":"execution","agent":"Executor","message":"Calling \"TxBasic\" (OpenChain) — simulating 120ms latency","reasoning":"endpoint: onchain-budget | input keys: none"}
+{"ts":"2026-04-22T13:24:03.841Z","type":"execution","agent":"Executor","message":"\"TxBasic\" responded successfully","reasoning":"returned 2 data fields"}
+{"ts":"2026-04-22T13:24:03.842Z","type":"info","agent":"DataAgent","message":"Completed. Fetched 2 categories."}
+{"ts":"2026-04-22T13:24:03.844Z","type":"info","agent":"AnalysisAgent","message":"Starting — will analyze: [sentiment]"}
+{"ts":"2026-04-22T13:24:03.844Z","type":"decision","agent":"AnalysisAgent","message":"Selecting API for [sentiment] — remaining budget: $0.0193 USDC"}
+{"ts":"2026-04-22T13:24:03.845Z","type":"decision","agent":"DecisionEngine","message":"Selected \"QuickSent\" for [sentiment] — score 9.00","cost":0.0005,"reasoning":"score = quality(4.5) / price(0.0005) = 9.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:24:03.847Z","type":"payment","agent":"AnalysisAgent","message":"Paid $0.0005 USDC for \"QuickSent\"","cost":0.0005,"balance":0.0488,"reasoning":"TX: tx_1776864243846_p9tr"}
+{"ts":"2026-04-22T13:24:03.848Z","type":"execution","agent":"Executor","message":"Calling \"QuickSent\" (FreeTier Analytics) — simulating 100ms latency","reasoning":"endpoint: sentiment-budget | input keys: marketData"}
+{"ts":"2026-04-22T13:24:03.964Z","type":"execution","agent":"Executor","message":"\"QuickSent\" responded successfully","reasoning":"returned 3 data fields"}
+{"ts":"2026-04-22T13:24:03.968Z","type":"info","agent":"AnalysisAgent","message":"Completed. Analyzed 1 categories."}
+{"ts":"2026-04-22T13:24:03.970Z","type":"info","agent":"ReportAgent","message":"Starting — synthesizing collected data into report"}
+{"ts":"2026-04-22T13:24:03.971Z","type":"decision","agent":"ReportAgent","message":"Selecting API for [report] — remaining budget: $0.0188 USDC"}
+{"ts":"2026-04-22T13:24:03.972Z","type":"decision","agent":"DecisionEngine","message":"Selected \"SummaryBot\" for [report] — score 7.50","cost":0.0008,"reasoning":"score = quality(6) / price(0.0008) = 7.50; 2 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:24:03.974Z","type":"payment","agent":"ReportAgent","message":"Paid $0.0008 USDC for \"SummaryBot\"","cost":0.0008,"balance":0.048,"reasoning":"TX: tx_1776864243974_ex5y"}
+{"ts":"2026-04-22T13:24:03.975Z","type":"execution","agent":"Executor","message":"Calling \"SummaryBot\" (LiteAI) — simulating 200ms latency","reasoning":"endpoint: report-budget | input keys: collectedData"}
+{"ts":"2026-04-22T13:24:04.181Z","type":"execution","agent":"Executor","message":"\"SummaryBot\" responded successfully","reasoning":"returned 4 data fields"}
+{"ts":"2026-04-22T13:24:04.184Z","type":"info","agent":"ReportAgent","message":"Completed report generation."}
+{"ts":"2026-04-22T13:44:25.619Z","type":"info","agent":"Planner","message":"Parsed intent: \"Full crypto sentiment analysis pipeline\"","reasoning":"Matched 0 keyword(s) → pipeline: [DataAgent → AnalysisAgent → ReportAgent] | budget: using config default"}
+{"ts":"2026-04-22T13:44:25.621Z","type":"info","agent":"Orchestrator","message":"Pipeline: DataAgent → AnalysisAgent → ReportAgent | Categories: [market_data, sentiment, onchain, report]","reasoning":"User task: \"cek\""}
+{"ts":"2026-04-22T13:44:25.622Z","type":"info","agent":"DataAgent","message":"Starting — will fetch: [market_data, onchain]"}
+{"ts":"2026-04-22T13:44:25.622Z","type":"decision","agent":"DataAgent","message":"Selecting API for [market_data] — remaining budget: $0.0200 USDC"}
+{"ts":"2026-04-22T13:44:25.623Z","type":"decision","agent":"DecisionEngine","message":"Selected \"CoinFree\" for [market_data] — score 16.67","cost":0.0003,"reasoning":"score = quality(5) / price(0.0003) = 16.67; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:44:25.624Z","type":"payment","agent":"DataAgent","message":"Paid $0.0003 USDC for \"CoinFree\"","cost":0.0003,"balance":0.0497,"reasoning":"TX: 0x269C5690"}
+{"ts":"2026-04-22T13:44:25.624Z","type":"execution","agent":"Executor","message":"Calling \"CoinFree\" (OpenMarket) — simulating 80ms latency","reasoning":"endpoint: market-budget | input keys: none"}
+{"ts":"2026-04-22T13:44:25.713Z","type":"execution","agent":"Executor","message":"\"CoinFree\" responded successfully","reasoning":"returned 2 data fields"}
+{"ts":"2026-04-22T13:44:25.714Z","type":"decision","agent":"DataAgent","message":"Selecting API for [onchain] — remaining budget: $0.0197 USDC"}
+{"ts":"2026-04-22T13:44:25.715Z","type":"decision","agent":"DecisionEngine","message":"Selected \"TxBasic\" for [onchain] — score 12.00","cost":0.0004,"reasoning":"score = quality(4.8) / price(0.0004) = 12.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:44:25.716Z","type":"payment","agent":"DataAgent","message":"Paid $0.0004 USDC for \"TxBasic\"","cost":0.0004,"balance":0.049300000000000004,"reasoning":"TX: 0xC50C7BD2"}
+{"ts":"2026-04-22T13:44:25.717Z","type":"execution","agent":"Executor","message":"Calling \"TxBasic\" (OpenChain) — simulating 120ms latency","reasoning":"endpoint: onchain-budget | input keys: none"}
+{"ts":"2026-04-22T13:44:25.852Z","type":"execution","agent":"Executor","message":"\"TxBasic\" responded successfully","reasoning":"returned 2 data fields"}
+{"ts":"2026-04-22T13:44:25.857Z","type":"info","agent":"DataAgent","message":"Completed. Fetched 2 categories."}
+{"ts":"2026-04-22T13:44:25.859Z","type":"info","agent":"AnalysisAgent","message":"Starting — will analyze: [sentiment]"}
+{"ts":"2026-04-22T13:44:25.861Z","type":"decision","agent":"AnalysisAgent","message":"Selecting API for [sentiment] — remaining budget: $0.0193 USDC"}
+{"ts":"2026-04-22T13:44:25.862Z","type":"decision","agent":"DecisionEngine","message":"Selected \"QuickSent\" for [sentiment] — score 9.00","cost":0.0005,"reasoning":"score = quality(4.5) / price(0.0005) = 9.00; 3 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:44:25.864Z","type":"payment","agent":"AnalysisAgent","message":"Paid $0.0005 USDC for \"QuickSent\"","cost":0.0005,"balance":0.0488,"reasoning":"TX: 0xB36440A1"}
+{"ts":"2026-04-22T13:44:25.866Z","type":"execution","agent":"Executor","message":"Calling \"QuickSent\" (FreeTier Analytics) — simulating 100ms latency","reasoning":"endpoint: sentiment-budget | input keys: marketData"}
+{"ts":"2026-04-22T13:44:25.974Z","type":"execution","agent":"Executor","message":"\"QuickSent\" responded successfully","reasoning":"returned 3 data fields"}
+{"ts":"2026-04-22T13:44:25.976Z","type":"info","agent":"AnalysisAgent","message":"Completed. Analyzed 1 categories."}
+{"ts":"2026-04-22T13:44:25.978Z","type":"info","agent":"ReportAgent","message":"Starting — synthesizing collected data into report"}
+{"ts":"2026-04-22T13:44:25.979Z","type":"decision","agent":"ReportAgent","message":"Selecting API for [report] — remaining budget: $0.0188 USDC"}
+{"ts":"2026-04-22T13:44:25.980Z","type":"decision","agent":"DecisionEngine","message":"Selected \"SummaryBot\" for [report] — score 7.50","cost":0.0008,"reasoning":"score = quality(6) / price(0.0008) = 7.50; 2 eligible, 0 rejected"}
+{"ts":"2026-04-22T13:44:25.982Z","type":"payment","agent":"ReportAgent","message":"Paid $0.0008 USDC for \"SummaryBot\"","cost":0.0008,"balance":0.048,"reasoning":"TX: 0xAD7D41B6"}
+{"ts":"2026-04-22T13:44:25.987Z","type":"execution","agent":"Executor","message":"Calling \"SummaryBot\" (LiteAI) — simulating 200ms latency","reasoning":"endpoint: report-budget | input keys: collectedData"}
+{"ts":"2026-04-22T13:44:26.191Z","type":"execution","agent":"Executor","message":"\"SummaryBot\" responded successfully","reasoning":"returned 4 data fields"}
+{"ts":"2026-04-22T13:44:26.194Z","type":"info","agent":"ReportAgent","message":"Completed report generation."}

@@ -1,0 +1,120 @@
+{
+  "sentiment": [
+    {
+      "id": "sentiment-premium",
+      "name": "CryptoMind Pro",
+      "provider": "CryptoMind",
+      "costUSDC": 0.005,
+      "quality": 9.5,
+      "latencyMs": 400,
+      "description": "Deep NLP sentiment with whale wallet tracking",
+      "tags": ["crypto", "sentiment", "premium"]
+    },
+    {
+      "id": "sentiment-mid",
+      "name": "SentimentBase",
+      "provider": "DataBridge",
+      "costUSDC": 0.002,
+      "quality": 7.0,
+      "latencyMs": 250,
+      "description": "Standard sentiment from social + news feeds",
+      "tags": ["crypto", "sentiment", "standard"]
+    },
+    {
+      "id": "sentiment-budget",
+      "name": "QuickSent",
+      "provider": "FreeTier Analytics",
+      "costUSDC": 0.0005,
+      "quality": 4.5,
+      "latencyMs": 100,
+      "description": "Fast keyword-based sentiment, lower accuracy",
+      "tags": ["crypto", "sentiment", "budget"]
+    }
+  ],
+  "market_data": [
+    {
+      "id": "market-premium",
+      "name": "CoinOracle Pro",
+      "provider": "CoinOracle",
+      "costUSDC": 0.004,
+      "quality": 9.8,
+      "latencyMs": 300,
+      "description": "Real-time OHLCV + order book depth + liquidations",
+      "tags": ["crypto", "market", "premium"]
+    },
+    {
+      "id": "market-mid",
+      "name": "PriceStream",
+      "provider": "ChainData",
+      "costUSDC": 0.0015,
+      "quality": 7.5,
+      "latencyMs": 200,
+      "description": "OHLCV data with 1-min delay",
+      "tags": ["crypto", "market", "standard"]
+    },
+    {
+      "id": "market-budget",
+      "name": "CoinFree",
+      "provider": "OpenMarket",
+      "costUSDC": 0.0003,
+      "quality": 5.0,
+      "latencyMs": 80,
+      "description": "Basic price feed, 5-min delay",
+      "tags": ["crypto", "market", "budget"]
+    }
+  ],
+  "onchain": [
+    {
+      "id": "onchain-premium",
+      "name": "Nansen Signals",
+      "provider": "Nansen",
+      "costUSDC": 0.006,
+      "quality": 9.9,
+      "latencyMs": 500,
+      "description": "Smart money wallet labels + flow tracking",
+      "tags": ["crypto", "onchain", "premium"]
+    },
+    {
+      "id": "onchain-mid",
+      "name": "ChainWatch",
+      "provider": "BlockScan",
+      "costUSDC": 0.002,
+      "quality": 7.2,
+      "latencyMs": 350,
+      "description": "Whale transfers and exchange flows",
+      "tags": ["crypto", "onchain", "standard"]
+    },
+    {
+      "id": "onchain-budget",
+      "name": "TxBasic",
+      "provider": "OpenChain",
+      "costUSDC": 0.0004,
+      "quality": 4.8,
+      "latencyMs": 120,
+      "description": "Raw transaction count and volume only",
+      "tags": ["crypto", "onchain", "budget"]
+    }
+  ],
+  "report": [
+    {
+      "id": "report-premium",
+      "name": "AlphaWriter Pro",
+      "provider": "AlphaIntel",
+      "costUSDC": 0.003,
+      "quality": 9.2,
+      "latencyMs": 600,
+      "description": "GPT-4 powered synthesis with structured insights",
+      "tags": ["report", "synthesis", "premium"]
+    },
+    {
+      "id": "report-budget",
+      "name": "SummaryBot",
+      "provider": "LiteAI",
+      "costUSDC": 0.0008,
+      "quality": 6.0,
+      "latencyMs": 200,
+      "description": "Template-based report generation",
+      "tags": ["report", "synthesis", "budget"]
+    }
+  ]
+}
