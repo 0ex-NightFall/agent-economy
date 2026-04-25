@@ -112,13 +112,29 @@ class Orchestrator {
 
     console.log(`\n${C.bold}Transaction Log:${C.reset}`);
     summary.transactions.forEach((tx, i) => {
-      console.log(
-        `  ${C.gray}${i + 1}.${C.reset} ${C.yellow}$${tx.amount.toFixed(4)} USDC${C.reset}  ` +
-        `${C.white}${tx.apiName.padEnd(22)}${C.reset}  ` +
-        `${C.gray}[${tx.agent}]  ${tx.id}${C.reset}`
-      );
-    });
+  const isOnchain = tx.txHash ? true : false;
 
+  console.log(
+    `  ${C.gray}${i + 1}.${C.reset} ${C.yellow}$${tx.amount.toFixed(4)} USDC${C.reset}  ` +
+    `${C.white}${tx.apiName.padEnd(22)}${C.reset}  ` +
+    `${C.gray}[${tx.agent}]${C.reset} ` +
+    `${isOnchain ? C.green + '[ONCHAIN]' : C.yellow + '[SIM]'}${C.reset}`
+  );
+
+  if (tx.txHash) {
+    console.log(
+      `     ${C.blue}↳ https://explorer.arc.testnet.circle.com/tx/${tx.txHash}${C.reset}`
+    );
+  } else {
+    console.log(
+      `     ${C.gray}↳ ${tx.id}${C.reset}`
+    );
+  }
+});
+
+    const onchainCount = summary.transactions.filter(t => t.txHash).length;
+
+    console.log(`\n${C.cyan}Onchain Transactions:${C.reset} ${onchainCount}`);
     console.log(`\n${C.bold}Budget Summary:${C.reset}`);
     console.log(`  Initial Balance : ${C.white}$${summary.initialBalance.toFixed(4)} USDC${C.reset}`);
     console.log(`  Total Spent     : ${C.yellow}$${summary.totalSpent.toFixed(4)} USDC${C.reset}`);

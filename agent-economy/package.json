@@ -11,6 +11,9 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@circle-fin/user-controlled-wallets": "^10.3.0",
+    "dotenv": "^17.4.2",
+    "ethers": "^6.16.0",
     "express": "^5.2.1"
   }
 }

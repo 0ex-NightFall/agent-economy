@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Economy — USDC Nanopayments on Arc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sage:       #7a9e7e;
+    --sage-light: #c8deca;
+    --sage-dim:   #e8f0e8;
+    --sand:       #f5f0e8;
+    --sand-mid:   #ede6d8;
+    --sand-dark:  #c9bfa8;
+    --clay:       #b07d5a;
+    --clay-light: #e8d5c4;
+    --ink:        #2c2c28;
+    --ink-mid:    #5c5c54;
+    --ink-soft:   #8c8c80;
+    --cream:      #faf8f3;
+    --white:      #ffffff;
+    --green-glow: #4a8c52;
+    --amber:      #c4833a;
+    --red-soft:   #b05a5a;
+    --radius-sm:  6px;
+    --radius-md:  12px;
+    --radius-lg:  20px;
+    --shadow-sm:  0 1px 4px rgba(44,44,40,0.06);
+    --shadow-md:  0 4px 16px rgba(44,44,40,0.08);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ── Layout ── */
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── Header ── */
+  header {
+    padding: 32px 0 24px;
+    border-bottom: 1px solid var(--sand-mid);
+    margin-bottom: 40px;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: var(--sage);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .logo-text h1 {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.2px;
+  }
+  .logo-text p {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-family: 'DM Mono', monospace;
+  }
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    background: var(--white);
+    border: 1px solid var(--sand-mid);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--ink-mid);
+    font-family: 'DM Mono', monospace;
+  }
+  .status-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--sand-dark);
+  }
+  .status-dot.live { background: var(--sage); animation: pulse 2s infinite; }
+  .status-dot.sim  { background: var(--amber); }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+
+  /* ── Hero stats ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--sand-mid);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-card .label {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .stat-card .value {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-card .sub {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+  .stat-card.accent { background: var(--sage-dim); border-color: var(--sage-light); }
+  .stat-card.accent .value { color: var(--green-glow); }
+
+  /* ── Main grid ── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 720px) { .main-grid { grid-template-columns: 1fr; } }
+
+  /* ── Card ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--sand-mid);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 18px;
+  }
+
+  /* ── Task input ── */
+  .task-form { grid-column: 1 / -1; }
+  .input-wrap {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .task-input {
+    flex: 1;
+    padding: 13px 16px;
+    border: 1.5px solid var(--sand-mid);
+    border-radius: var(--radius-md);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .task-input:focus { border-color: var(--sage); background: var(--white); }
+  .task-input::placeholder { color: var(--ink-soft); }
+  .run-btn {
+    padding: 13px 24px;
+    background: var(--sage);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .run-btn:hover   { background: var(--green-glow); }
+  .run-btn:active  { transform: scale(0.97); }
+  .run-btn:disabled { background: var(--sand-dark); cursor: not-allowed; }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .preset-btn {
+    padding: 5px 12px;
+    background: var(--sand);
+    border: 1px solid var(--sand-mid);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--ink-mid);
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .preset-btn:hover { background: var(--sand-mid); }
+
+  /* ── Pipeline viz ── */
+  .pipeline { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+  .pipe-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .pipe-dot {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--sand);
+    border: 2px solid var(--sand-mid);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    transition: all 0.3s;
+  }
+  .pipe-dot.active  { background: var(--sage-dim); border-color: var(--sage); }
+  .pipe-dot.done    { background: var(--sage); border-color: var(--sage); }
+  .pipe-dot.error   { background: #fdecea; border-color: var(--red-soft); }
+  .pipe-label { font-size: 10px; color: var(--ink-soft); font-family: 'DM Mono', monospace; }
+  .pipe-arrow {
+    flex: 1; min-width: 20px;
+    height: 2px;
+    background: var(--sand-mid);
+    margin: 0 4px;
+    margin-bottom: 18px;
+  }
+  .pipe-arrow.done { background: var(--sage-light); }
+
+  /* ── Log feed ── */
+  .log-feed {
+    max-height: 280px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .log-feed::-webkit-scrollbar { width: 4px; }
+  .log-feed::-webkit-scrollbar-track { background: transparent; }
+  .log-feed::-webkit-scrollbar-thumb { background: var(--sand-mid); border-radius: 2px; }
+
+  .log-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    background: var(--cream);
+    border-left: 2px solid transparent;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; } }
+  .log-item.payment  { border-left-color: var(--sage);    background: var(--sage-dim); }
+  .log-item.rejection{ border-left-color: var(--clay);    background: var(--clay-light); }
+  .log-item.decision { border-left-color: #a0b4d0;        background: #edf1f7; }
+  .log-item.error    { border-left-color: var(--red-soft); background: #fdecea; }
+  .log-badge {
+    font-size: 9px;
+    font-weight: 500;
+    padding: 1px 5px;
+    border-radius: 3px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .badge-payment  { background: var(--sage);    color: white; }
+  .badge-reject   { background: var(--clay);    color: white; }
+  .badge-decision { background: #a0b4d0;        color: white; }
+  .badge-info     { background: var(--sand-dark); color: white; }
+  .log-text { color: var(--ink-mid); line-height: 1.4; }
+  .log-cost { color: var(--sage); font-weight: 500; margin-left: auto; white-space: nowrap; }
+
+  /* ── TX table ── */
+  .tx-list { display: flex; flex-direction: column; gap: 6px; }
+  .tx-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    background: var(--cream);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    border: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+  .tx-item:hover { border-color: var(--sand-mid); }
+  .tx-hash {
+    font-family: 'DM Mono', monospace;
+    color: var(--sage);
+    text-decoration: none;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tx-hash:hover { text-decoration: underline; }
+  .tx-amount { font-family: 'DM Mono', monospace; color: var(--ink-mid); white-space: nowrap; }
+  .tx-agent { color: var(--ink-soft); white-space: nowrap; }
+  .onchain-badge {
+    font-size: 9px; padding: 2px 6px;
+    background: var(--sage-dim); color: var(--green-glow);
+    border-radius: 3px; font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+  }
+  .sim-badge {
+    font-size: 9px; padding: 2px 6px;
+    background: var(--sand); color: var(--ink-soft);
+    border-radius: 3px; font-family: 'DM Mono', monospace;
+  }
+
+  /* ── Result card ── */
+  .result-card { grid-column: 1 / -1; display: none; }
+  .result-card.show { display: block; }
+  .result-section { margin-bottom: 16px; }
+  .result-section h3 {
+    font-size: 11px; font-family: 'DM Mono', monospace;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--ink-soft); margin-bottom: 8px;
+  }
+  .result-section p { color: var(--ink-mid); font-size: 14px; }
+  .findings-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .findings-list li {
+    padding: 7px 12px;
+    background: var(--sage-dim);
+    border-radius: var(--radius-sm);
+    font-size: 13px; color: var(--ink-mid);
+  }
+  .findings-list li::before { content: '→ '; color: var(--sage); }
+  .rec-pill {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--sage);
+    color: white;
+    border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+  }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid var(--sand-mid);
+    padding: 24px 0;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  footer p { font-size: 12px; color: var(--ink-soft); font-family: 'DM Mono', monospace; }
+  footer a { color: var(--sage); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── Empty states ── */
+  .empty {
+    text-align: center;
+    padding: 32px 20px;
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+  .empty-icon { font-size: 28px; margin-bottom: 8px; opacity: 0.5; }
+
+  /* ── Summary bar ── */
+  .summary-bar {
+    display: none;
+    background: var(--sage-dim);
+    border: 1px solid var(--sage-light);
+    border-radius: var(--radius-md);
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .summary-bar.show { display: flex; animation: fadeIn 0.3s ease; }
+  .summary-bar .s-item { text-align: center; }
+  .summary-bar .s-label { font-size: 10px; font-family: 'DM Mono', monospace; color: var(--ink-soft); text-transform: uppercase; }
+  .summary-bar .s-value { font-size: 16px; font-weight: 500; color: var(--green-glow); }
+  .under-budget {
+    font-size: 12px; font-family: 'DM Mono', monospace;
+    color: var(--green-glow);
+    background: var(--sage);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">🤖</div>
+        <div class="logo-text">
+          <h1>Agent Economy</h1>
+          <p>USDC nanopayments · Arc Testnet</p>
+        </div>
+      </div>
+      <div class="status-pill">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText">connecting...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stats Row -->
+  <div class="stats-row" id="statsRow">
+    <div class="stat-card accent">
+      <div class="label">Onchain TX</div>
+      <div class="value" id="statTx">—</div>
+      <div class="sub">Arc testnet</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Total Spent</div>
+      <div class="value" id="statSpent">—</div>
+      <div class="sub">USDC</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Avg Cost / TX</div>
+      <div class="value" id="statAvg">—</div>
+      <div class="sub">nanopayment</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">vs ETH Gas</div>
+      <div class="value" id="statRatio">—</div>
+      <div class="sub">cheaper on Arc</div>
+    </div>
+  </div>
+
+  <!-- Summary bar after run -->
+  <div class="summary-bar" id="summaryBar">
+    <div class="s-item"><div class="s-label">Spent</div><div class="s-value" id="sbSpent">—</div></div>
+    <div class="s-item"><div class="s-label">TX Count</div><div class="s-value" id="sbTx">—</div></div>
+    <div class="s-item"><div class="s-label">Onchain</div><div class="s-value" id="sbOnchain">—</div></div>
+    <div class="s-item"><div class="s-label">Balance Left</div><div class="s-value" id="sbBalance">—</div></div>
+    <div class="under-budget" id="sbStatus" style="display:none">✓ under budget</div>
+  </div>
+
+  <!-- Main grid -->
+  <div class="main-grid">
+
+    <!-- Task Input -->
+    <div class="card task-form">
+      <div class="card-title">Run Agent Task</div>
+      <div class="input-wrap">
+        <input class="task-input" id="taskInput"
+          placeholder="e.g. Analyze crypto sentiment with budget 0.01"
+          value="Analyze crypto sentiment with budget 0.01">
+        <button class="run-btn" id="runBtn" onclick="runTask()">Run →</button>
+      </div>
+      <div class="presets">
+        <button class="preset-btn" onclick="setTask('Analyze crypto sentiment with budget 0.01')">sentiment $0.01</button>
+        <button class="preset-btn" onclick="setTask('Get market data for BTC with budget 0.005')">BTC market $0.005</button>
+        <button class="preset-btn" onclick="setTask('Onchain whale analysis with budget 0.008')">whale analysis $0.008</button>
+        <button class="preset-btn" onclick="setTask('Deep crypto analysis with budget 0.003')">tiny budget $0.003</button>
+      </div>
+    </div>
+
+    <!-- Pipeline -->
+    <div class="card">
+      <div class="card-title">Pipeline</div>
+      <div class="pipeline" id="pipeline">
+        <div class="pipe-node">
+          <div class="pipe-dot" id="pipe-Planner">🧭</div>
+          <div class="pipe-label">planner</div>
+        </div>
+        <div class="pipe-arrow" id="arrow-0"></div>
+        <div class="pipe-node">
+          <div class="pipe-dot" id="pipe-DataAgent">📊</div>
+          <div class="pipe-label">data</div>
+        </div>
+        <div class="pipe-arrow" id="arrow-1"></div>
+        <div class="pipe-node">
+          <div class="pipe-dot" id="pipe-AnalysisAgent">🔍</div>
+          <div class="pipe-label">analysis</div>
+        </div>
+        <div class="pipe-arrow" id="arrow-2"></div>
+        <div class="pipe-node">
+          <div class="pipe-dot" id="pipe-ReportAgent">📋</div>
+          <div class="pipe-label">report</div>
+        </div>
+        <div class="pipe-arrow" id="arrow-3"></div>
+        <div class="pipe-node">
+          <div class="pipe-dot" id="pipe-done">✓</div>
+          <div class="pipe-label">done</div>
+        </div>
+      </div>
+      <div style="margin-top: 20px;">
+        <div class="card-title">API Selection</div>
+        <div id="preflightList" class="tx-list">
+          <div class="empty"><div class="empty-icon">⚙️</div>Run a task to see API selection</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live log -->
+    <div class="card">
+      <div class="card-title">Live Log</div>
+      <div class="log-feed" id="logFeed">
+        <div class="empty"><div class="empty-icon">📡</div>Waiting for task...</div>
+      </div>
+    </div>
+
+    <!-- Transactions -->
+    <div class="card">
+      <div class="card-title">Transactions</div>
+      <div class="tx-list" id="txList">
+        <div class="empty"><div class="empty-icon">💸</div>No transactions yet</div>
+      </div>
+    </div>
+
+    <!-- Report result -->
+    <div class="card result-card" id="resultCard">
+      <div class="card-title">Analysis Report</div>
+      <div id="reportContent"></div>
+    </div>
+
+    <!-- Past TX log -->
+    <div class="card" style="grid-column: 1/-1;">
+      <div class="card-title">Demo TX Log — <span id="txLogCount">loading...</span></div>
+      <div class="tx-list" id="txLogList">
+        <div class="empty"><div class="empty-icon">📜</div>Loading tx history...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Agent Economy · Arc Testnet · Chain 5042002</p>
+    <p>
+      <a href="https://testnet.arcscan.app" target="_blank">arcscan ↗</a>
+      &nbsp;·&nbsp;
+      <a href="https://docs.arc.network" target="_blank">arc docs ↗</a>
+    </p>
+  </footer>
+
+</div>
+
+<script>
+const EXPLORER = 'https://testnet.arcscan.app/tx/';
+
+// ── Init ──────────────────────────────────────────────────────────────────
+async function init() {
+  try {
+    const r = await fetch('/api/status');
+    const s = await r.json();
+    const dot  = document.getElementById('statusDot');
+    const text = document.getElementById('statusText');
+    if (s.mode === 'live') {
+      dot.className  = 'status-dot live';
+      text.textContent = s.address ? s.address.slice(0,8) + '...' + s.address.slice(-4) : 'live';
+    } else {
+      dot.className  = 'status-dot sim';
+      text.textContent = 'simulation mode';
+    }
+    if (s.txStats) {
+      const t = s.txStats;
+      document.getElementById('statTx').textContent    = t.onchainTx;
+      document.getElementById('statSpent').textContent = '$' + t.totalSpent.toFixed(4);
+      document.getElementById('statAvg').textContent   = '$' + t.avgCost.toFixed(6);
+      const ratio = Math.floor(1.0 / t.avgCost);
+      document.getElementById('statRatio').textContent = ratio.toLocaleString() + 'x';
+    }
+  } catch(e) {
+    document.getElementById('statusText').textContent = 'server offline';
+  }
+  loadTxLog();
+}
+
+async function loadTxLog() {
+  try {
+    const r = await fetch('/api/txlog');
+    const d = await r.json();
+    const txs = (d.transactions || []).filter(t => t.onchain);
+    document.getElementById('txLogCount').textContent =
+      txs.length + ' onchain transactions';
+    const list = document.getElementById('txLogList');
+    if (!txs.length) {
+      list.innerHTML = '<div class="empty"><div class="empty-icon">📜</div>Run demo50tx.js to populate</div>';
+      return;
+    }
+    list.innerHTML = txs.slice(0, 20).map(tx => `
+      <div class="tx-item">
+        <span class="onchain-badge">onchain</span>
+        <a class="tx-hash" href="${EXPLORER}${tx.txHash}" target="_blank"
+           title="${tx.txHash}">${tx.txHash.slice(0,16)}...${tx.txHash.slice(-8)}</a>
+        <span class="tx-agent">${tx.agent}</span>
+        <span class="tx-amount">$${tx.amount.toFixed(6)}</span>
+      </div>`).join('') + (txs.length > 20 ? `<div class="empty" style="padding:10px">+ ${txs.length-20} more</div>` : '');
+  } catch {}
+}
+
+// ── Run task ──────────────────────────────────────────────────────────────
+function setTask(t) { document.getElementById('taskInput').value = t; }
+
+function addLog(type, text, cost) {
+  const feed = document.getElementById('logFeed');
+  if (feed.querySelector('.empty')) feed.innerHTML = '';
+  const badges = { payment:'badge-payment', rejection:'badge-reject', decision:'badge-decision' };
+  const labels  = { payment:'paid', rejection:'skip', decision:'pick', info:'info', error:'err', complete:'done' };
+  const div = document.createElement('div');
+  div.className = `log-item ${type}`;
+  div.innerHTML = `
+    <span class="log-badge ${badges[type]||'badge-info'}">${labels[type]||type}</span>
+    <span class="log-text">${text}</span>
+    ${cost != null ? `<span class="log-cost">-$${cost.toFixed(6)}</span>` : ''}`;
+  feed.appendChild(div);
+  feed.scrollTop = feed.scrollHeight;
+}
+
+function addTx(tx) {
+  const list = document.getElementById('txList');
+  if (list.querySelector('.empty')) list.innerHTML = '';
+  const div = document.createElement('div');
+  div.className = 'tx-item';
+  const link = tx.txHash
+    ? `<a class="tx-hash" href="${EXPLORER}${tx.txHash}" target="_blank">${tx.txHash.slice(0,14)}...${tx.txHash.slice(-6)}</a>`
+    : `<span class="tx-hash" style="color:var(--ink-soft)">${tx.apiName}</span>`;
+  div.innerHTML = `
+    ${tx.onchain ? '<span class="onchain-badge">onchain</span>' : '<span class="sim-badge">sim</span>'}
+    ${link}
+    <span class="tx-agent">${tx.agent.replace('Agent','')}</span>
+    <span class="tx-amount">$${tx.cost.toFixed(6)}</span>`;
+  list.appendChild(div);
+}
+
+function setPipeActive(name) {
+  const ids = ['Planner','DataAgent','AnalysisAgent','ReportAgent','done'];
+  const idx  = ids.indexOf(name);
+  ids.forEach((id, i) => {
+    const el = document.getElementById('pipe-' + id);
+    if (!el) return;
+    el.className = 'pipe-dot ' + (i < idx ? 'done' : i === idx ? 'active' : '');
+    const arr = document.getElementById('arrow-' + i);
+    if (arr) arr.className = 'pipe-arrow ' + (i < idx ? 'done' : '');
+  });
+}
+
+async function runTask() {
+  const task = document.getElementById('taskInput').value.trim();
+  if (!task) return;
+  const btn  = document.getElementById('runBtn');
+  btn.disabled = true;
+  btn.textContent = 'Running...';
+
+  // Reset UI
+  document.getElementById('logFeed').innerHTML = '';
+  document.getElementById('txList').innerHTML  = '';
+  document.getElementById('preflightList').innerHTML = '';
+  document.getElementById('summaryBar').classList.remove('show');
+  document.getElementById('resultCard').classList.remove('show');
+  setPipeActive('Planner');
+
+  try {
+    const res = await fetch('/api/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ task }),
+    });
+
+    const reader = res.body.getReader();
+    const dec    = new TextDecoder();
+    let buf = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop();
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        try {
+          const ev = JSON.parse(line.slice(6));
+          handleEvent(ev);
+        } catch {}
+      }
+    }
+  } catch(e) {
+    addLog('error', e.message);
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Run →';
+}
+
+function handleEvent(ev) {
+  switch (ev.type) {
+    case 'plan':
+      addLog('info', `Intent: "${ev.intent}" · budget $${ev.budget.toFixed(4)}`);
+      setPipeActive('DataAgent');
+      break;
+
+    case 'preflight': {
+      const list = document.getElementById('preflightList');
+      list.innerHTML = ev.steps.map(s => `
+        <div class="tx-item">
+          <span class="${s.skipped ? 'sim-badge' : 'onchain-badge'}">${s.skipped ? 'skip' : 'sel'}</span>
+          <span style="flex:1;font-size:12px;font-family:'DM Mono',monospace;color:var(--ink-mid)">[${s.category}]</span>
+          <span style="font-size:12px;color:var(--ink-mid)">${s.api || '—'}</span>
+          ${s.cost != null ? `<span class="tx-amount">$${s.cost.toFixed(4)}</span>` : ''}
+        </div>`).join('');
+      break;
+    }
+
+    case 'wallet':
+      addLog('info', `Wallet ${ev.mode} · balance $${ev.balance?.toFixed(4) || '?'}`);
+      break;
+
+    case 'payment':
+      if (ev.success) {
+        addTx(ev);
+        addLog('payment', `${ev.agent} → ${ev.apiName}`, ev.cost);
+        if (ev.onchain && ev.txHash) addLog('info', `tx: ${ev.txHash.slice(0,18)}...`);
+      } else {
+        addLog('rejection', `${ev.agent} skipped ${ev.apiName} — ${ev.reason}`);
+      }
+      break;
+
+    case 'complete': {
+      setPipeActive('done');
+      const sb = document.getElementById('summaryBar');
+      sb.classList.add('show');
+      document.getElementById('sbSpent').textContent   = '$' + ev.totalSpent.toFixed(6);
+      document.getElementById('sbTx').textContent      = ev.txCount;
+      document.getElementById('sbOnchain').textContent = ev.onchainCount;
+      document.getElementById('sbBalance').textContent = '$' + ev.finalBalance.toFixed(4);
+      const sbStatus = document.getElementById('sbStatus');
+      sbStatus.style.display = ev.underBudget ? '' : 'none';
+      addLog('complete', `Done · $${ev.totalSpent.toFixed(6)} spent · ${ev.txCount} tx`);
+
+      if (ev.report) renderReport(ev.report);
+      break;
+    }
+
+    case 'error':
+      addLog('error', ev.message);
+      setPipeActive('');
+      break;
+  }
+}
+
+function renderReport(r) {
+  const card    = document.getElementById('resultCard');
+  const content = document.getElementById('reportContent');
+  card.classList.add('show');
+  let html = '';
+  if (r.executiveSummary || r.summary) {
+    html += `<div class="result-section">
+      <h3>Summary</h3>
+      <p>${r.executiveSummary || r.summary}</p>
+    </div>`;
+  }
+  if (r.keyFindings?.length) {
+    html += `<div class="result-section">
+      <h3>Key Findings</h3>
+      <ul class="findings-list">${r.keyFindings.map(f => `<li>${f}</li>`).join('')}</ul>
+    </div>`;
+  }
+  if (r.recommendation) {
+    html += `<div class="result-section">
+      <h3>Recommendation</h3>
+      <span class="rec-pill">${r.recommendation}</span>
+      ${r.confidence ? `<span style="font-size:12px;color:var(--ink-soft);margin-left:8px">confidence: ${r.confidence}</span>` : ''}
+    </div>`;
+  }
+  content.innerHTML = html || '<p style="color:var(--ink-soft);font-size:13px">Report generated.</p>';
+}
+
+// ── Boot ──────────────────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>

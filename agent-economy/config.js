@@ -14,9 +14,16 @@ try {
   process.exit(1);
 }
 
+const PROVIDERS = {
+  market_data: "0x1111111111111111111111111111111111111111",
+  sentiment: "0x2222222222222222222222222222222222222222",
+  report: "0x3333333333333333333333333333333333333333"
+};
+
 module.exports = {
   wallet: userConfig.wallet,
   limits: userConfig.limits,
   preferences: userConfig.preferences,
   apis: apisPath,
+  providers: PROVIDERS
 };
